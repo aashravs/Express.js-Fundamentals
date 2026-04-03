@@ -1,23 +1,20 @@
 const express = require('express');
 const app = express();
-const port = 3000;
+app.use(express.static('public'))
+const contactRouter = require('./routes/contact');
+app.use('/contact',contactRouter);
+const eventsRouter = require('./routes/events');
+const classesRouter = require('./routes/classes')
+app.use(express.json());
+app.use('/classes',classesRouter)
+// Mount the events router at /events
+app.use('/events', eventsRouter);
+
 app.get('/', (req, res) => {
-    res.send('welcome to greenfield community center!');
+  res.send('Welcome to Greenfield Community Center!');
 });
-app.get('/events', (req, res) => {
-  const events = [
-    'Yoga Class - Monday 7pm',
-    'Gardening Workshop - Wednesday 5pm',
-    'Book Club - Friday 6pm'
-  ];
-  res.json(events);
+
+const port = 3000;
+app.listen(port, () => {
+  console.log(`Community Center server running at http://localhost:${port}`);
 });
-app.get('/contacts',(req,res)=>{
-const contacts = [
-    'Contact number : +91885240212',
-    'Email : greenfield.community@yahoo.com'];
-res.json(contacts);
-});
-app.listen(port,()=>{
-    console.log(`Server is running on port http://localhost:${3000}`);
-})
