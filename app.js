@@ -1,5 +1,7 @@
 const express = require('express');
 const app = express();
+const productsRouter = require('./routes/products');
+app.use('/products', productsRouter);
 app.use(express.static('public'))
 const contactRouter = require('./routes/contact');
 app.use('/contact',contactRouter);
